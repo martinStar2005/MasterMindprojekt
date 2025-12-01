@@ -9,6 +9,27 @@ def validSiffror(siffra):
     
     return text
 
+# ☑️ 🟥
+
+def jämförelse(num, gissning):
+    svaret = ""
+    upprapade_num = ""
+
+    # vi ska jobba med
+    for index, value in enumerate(gissning):
+        if not value in upprapade_num:
+            if value in num:
+                if gissning[index] == num[index]:
+                    svaret += "☑️ "
+                    # upprapade_num += value
+            
+                else:
+                    svaret += "🟥 "
+                    
+
+    print(svaret)
+    
+
 while True:
     nivå = int(input("Ange önskad nivå: lättare (1), svårare (2) -> "))
     if not nivå in [1, 2]:
@@ -30,8 +51,7 @@ while True:
                     if not rätt_siffror:
                         continue
                     else:
-                        print("rätt")  
-                        print(rätt_siffror)  
+                        svar = jämförelse(num, rätt_siffror)
             
 
 
