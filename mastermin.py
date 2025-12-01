@@ -1,15 +1,13 @@
 import random
 
 def validSiffror(siffra):
-    text = siffra.replace(" ", "")
-    return text
+    text = "".join(siffra.split())
 
-def validation_all_siffror(siffra):
-    my_list = list(siffra)
-    for i in my_list:
+    for i in text:
         if int(i) > 6:
             return False
-    return True    
+    
+    return text
 
 while True:
     nivå = int(input("Ange önskad nivå: lättare (1), svårare (2) -> "))
@@ -25,15 +23,16 @@ while True:
                 num += randomNum    
 
             for i in range(1, 13):
-                gissning = input("Ange gissning som följd av fyra siffror -> ")
-                while len(gissning) != 4 :
+                while True :
                     gissning = input("Ange gissning som följd av fyra siffror -> ")
-                rätt_siffror = validSiffror(gissning)
-                hela_siffror = validation_all_siffror(rätt_siffror)
+                    rätt_siffror = validSiffror(gissning)
 
-                if not hela_siffror:
-                    print("fel")
-                
+                    if not rätt_siffror:
+                        continue
+                    else:
+                        print("rätt")  
+                        print(rätt_siffror)  
+            
 
 
 
