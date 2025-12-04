@@ -1,10 +1,14 @@
 import random
+from main import tabell
 
 def validSiffror(siffra):
     text = "".join(siffra.split())
 
     for i in text:
         if int(i) > 6:
+            return False
+        
+        if len(text) > 4:
             return False
     
     return text
@@ -13,24 +17,41 @@ def validSiffror(siffra):
 
 def jämförelse(num, gissning):
     svaret = ""
-    upprapade_num = ""
+    använda_index = set()  
 
-    # vi ska jobba med
-    for index, value in enumerate(gissning):
-        if not value in upprapade_num:
-            if value in num:
-                if gissning[index] == num[index]:
-                    svaret += "☑️ "
-                    # upprapade_num += value
+    for i, g in enumerate(gissning):
+        if i < len(num) and g == num[i]:
+            svaret += "☑️ "
+            använda_index.add(i)
             
-                else:
-                    svaret += "🟥 "
-                    
+        else:
+            svaret += "_ "  
+    
+    svaret_lista = svaret.split()
 
-    print(svaret)
+
+    for i, g in enumerate(gissning):
+        if svaret_lista[i] == "☑️":
+            continue  
+
+        hittad = False
+        for j, n in enumerate(num):
+            if n == g and j not in använda_index:
+                svaret_lista[i] = "🟥"
+                använda_index.add(j)
+                hittad = True
+                break
+
+        if not hittad:
+            svaret_lista[i] = ""  # ingenting
+
+    
+    return " ".join([x for x in svaret_lista])
+
     
 
 while True:
+    gissningar = []
     nivå = int(input("Ange önskad nivå: lättare (1), svårare (2) -> "))
     if not nivå in [1, 2]:
         continue
@@ -52,6 +73,10 @@ while True:
                         continue
                     else:
                         svar = jämförelse(num, rätt_siffror)
+                        gissningar.append([gissning, svar])
+                        tabell(gissningar)
+
+                        
             
 
 
